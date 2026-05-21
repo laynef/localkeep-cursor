@@ -1,0 +1,54 @@
+{
+  "name": "sage-ai-cursor",
+  "publisher": "sageworksai",
+  "displayName": "Sage AI for Cursor",
+  "description": "Local-first AI coding assistant — 200+ free models. Full agentic mode via sage CLI.",
+  "version": "0.1.0",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["AI", "Programming Languages"],
+  "keywords": ["ai", "copilot", "local", "free", "sage", "cursor"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "sage.explain",       "title": "Sage: Explain Selection",       "category": "Sage" },
+      { "command": "sage.refactor",      "title": "Sage: Refactor Selection",      "category": "Sage" },
+      { "command": "sage.generateTests", "title": "Sage: Generate Tests",          "category": "Sage" },
+      { "command": "sage.fixError",      "title": "Sage: Fix Error",               "category": "Sage" },
+      { "command": "sage.openChat",      "title": "Sage: Open Chat Panel",         "category": "Sage" },
+      { "command": "sage.commitMessage", "title": "Sage: Generate Commit Message", "category": "Sage" },
+      { "command": "sage.listModels",    "title": "Sage: Switch Model",            "category": "Sage" },
+      { "command": "sage.runInTerminal", "title": "Sage: Open Agent in Terminal",  "category": "Sage" }
+    ],
+    "menus": {
+      "editor/context": [
+        { "command": "sage.explain",  "when": "editorHasSelection", "group": "sage@1" },
+        { "command": "sage.refactor", "when": "editorHasSelection", "group": "sage@2" },
+        { "command": "sage.generateTests", "group": "sage@3" }
+      ]
+    },
+    "keybindings": [
+      { "command": "sage.openChat",    "key": "ctrl+shift+s", "mac": "cmd+shift+s" },
+      { "command": "sage.runInTerminal","key": "ctrl+shift+a", "mac": "cmd+shift+a" }
+    ],
+    "configuration": {
+      "title": "Sage AI",
+      "properties": {
+        "sage.model":        { "type": "string",  "default": "" },
+        "sage.autoComplete": { "type": "boolean", "default": false,
+          "description": "Disable Cursor's built-in completion before enabling this" }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0",
+    "@vscode/vsce": "^2.22.0"
+  }
+}
