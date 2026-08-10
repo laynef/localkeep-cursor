@@ -4,7 +4,8 @@ Local-first AI coding assistant for Cursor — 1,000+ free models, no API key re
 
 ## Install
 
-Cursor does not read the VS Code Marketplace, so install the `.vsix` directly:
+Install from [Open VSX](https://open-vsx.org/extension/localkeepai/local-keep-ai-cursor)
+(the registry Cursor and VSCodium read), or install the `.vsix` directly:
 
 ```bash
 # Download local-keep-ai-cursor-<version>.vsix from the releases page, then:
