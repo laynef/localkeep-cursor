@@ -2,7 +2,7 @@
   "name": "local-keep-ai-cursor",
   "publisher": "localkeepai",
   "displayName": "Local Keep AI for Cursor",
-  "description": "Local-first AI coding assistant — 200+ free models. Full agentic mode via sage CLI.",
+  "description": "Local-first AI coding assistant — 1,000+ free models. Full agentic mode via sage CLI.",
   "version": "1.0.0",
   "repository": {
     "type": "git",

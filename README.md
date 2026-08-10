@@ -1,6 +1,6 @@
 # Local Keep AI for Cursor
 
-Local-first AI coding assistant for Cursor — 200+ free models, no API key required.
+Local-first AI coding assistant for Cursor — 1,000+ free models, no API key required.
 
 ## Install
 
