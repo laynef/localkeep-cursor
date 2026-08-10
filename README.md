@@ -17,7 +17,7 @@ Releases: <https://github.com/laynef/localkeep-cursor/releases/latest>
 
 ```bash
 pip install local-keep-ai-cli
-sage login
+lk login
 ```
 
 ## Commands

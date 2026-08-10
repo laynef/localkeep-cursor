@@ -2,8 +2,8 @@
   "name": "local-keep-ai-cursor",
   "publisher": "localkeepai",
   "displayName": "Local Keep AI for Cursor",
-  "description": "Local-first AI coding assistant — 1,000+ free models. Full agentic mode via sage CLI.",
-  "version": "1.0.0",
+  "description": "Local-first AI coding assistant — 1,000+ free models. Full agentic mode via the lk CLI.",
+  "version": "1.0.1",
   "repository": {
     "type": "git",
     "url": "https://github.com/laynef/localkeep-cursor"
@@ -140,5 +140,6 @@
     "@types/node": "^20.0.0",
     "typescript": "^5.3.0",
     "@vscode/vsce": "^2.22.0"
-  }
+  },
+  "icon": "media/lk-logo.png"
 }
