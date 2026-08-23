@@ -37,10 +37,21 @@ export class ChatPanel {
     let reply = '';
     this._post({ type: 'streaming_start', model });
     try {
-      await streamChat(this._history, model, (token) => {
-        reply += token;
-        this._post({ type: 'token', token });
-      });
+      await streamChat(
+        this._history,
+        model,
+        (token) => {
+          reply += token;
+          this._post({ type: 'token', token });
+        },
+        // Trailing tokens, so the existing 'token' handler renders it and no
+        // webview message type has to be added (or forgotten).
+        (trustLine) => {
+          const block = `\n\n${trustLine}`;
+          reply += block;
+          this._post({ type: 'token', token: block });
+        }
+      );
     } catch (e: any) {
       reply = `Error: ${e.message}`;
     }
