@@ -20,19 +20,19 @@ export function activate(ctx: vscode.ExtensionContext) {
     vscode.commands.registerTextEditorCommand('lk.explain', async (editor) => {
       const context = buildContext(editor);
       const prompt = buildPrompt(context, 'Explain this code clearly and concisely.');
-      await runInPanel(ctx, 'Sage: Explain', prompt, context.workspaceRoot);
+      await runInPanel(ctx, 'Local Keep: Explain', prompt, context.workspaceRoot);
     }),
 
     vscode.commands.registerTextEditorCommand('lk.refactor', async (editor) => {
       const context = buildContext(editor);
       const prompt = buildPrompt(context, 'Refactor for clarity and best practices.');
-      await runInPanel(ctx, 'Sage: Refactor', prompt, context.workspaceRoot, true);
+      await runInPanel(ctx, 'Local Keep: Refactor', prompt, context.workspaceRoot, true);
     }),
 
     vscode.commands.registerTextEditorCommand('lk.generateTests', async (editor) => {
       const context = buildContext(editor);
       const prompt = buildPrompt(context, 'Generate comprehensive unit tests.');
-      await runInPanel(ctx, 'Sage: Tests', prompt, context.workspaceRoot, true);
+      await runInPanel(ctx, 'Local Keep: Tests', prompt, context.workspaceRoot, true);
     }),
 
     vscode.commands.registerTextEditorCommand('lk.fixError', async (editor) => {
@@ -40,7 +40,7 @@ export function activate(ctx: vscode.ExtensionContext) {
       const diags = vscode.languages.getDiagnostics(editor.document.uri)
         .map(d => `Line ${d.range.start.line + 1}: ${d.message}`).join('\n');
       const prompt = buildPrompt(context, `Fix errors:\n${diags || 'Fix visible issues.'}`);
-      await runInPanel(ctx, 'Sage: Fix', prompt, context.workspaceRoot, true);
+      await runInPanel(ctx, 'Local Keep: Fix', prompt, context.workspaceRoot, true);
     }),
 
     vscode.commands.registerCommand('lk.openChat', () => {
@@ -82,7 +82,7 @@ export function activate(ctx: vscode.ExtensionContext) {
         cp.execFile('git', ['diff', '--staged'], { cwd: root }, (_, out) => res(out || ''));
       });
       if (!diff.trim()) { vscode.window.showWarningMessage('No staged changes.'); return; }
-      await runInPanel(ctx, 'Sage: Commit', `Write a git commit message for:\n\n${diff}`, root);
+      await runInPanel(ctx, 'Local Keep: Commit', `Write a git commit message for:\n\n${diff}`, root);
     }),
   );
 }
@@ -113,7 +113,17 @@ async function runInPanel(
         <pre style="white-space:pre-wrap">${escaped}</pre></body></html>`;
     });
   } catch (e: any) {
-    if (e.code === 'ENOENT') vscode.window.showErrorMessage('sage not found. Install: pip install local-keep-ai-cli');
+    // Every failure must reach the panel: swallowing one leaves the webview
+    // on the loading screen forever, which reads as a hang, not an error.
+    const notFound = e.code === 'ENOENT' || e.message?.includes('not found');
+    const message = notFound
+      ? 'sage not found. Install: pip install local-keep-ai-cli\nThen run: sage login'
+      : `Error: ${e.message || e}`;
+    const escaped = message.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    panel.webview.html = `<!DOCTYPE html><html><body style="font-family:sans-serif;padding:16px">
+      <h3>${title} <small>· ${model}</small></h3>
+      <pre style="white-space:pre-wrap">${escaped}</pre></body></html>`;
+    if (notFound) vscode.window.showErrorMessage('sage not found. Install: pip install local-keep-ai-cli');
   }
 }
 
