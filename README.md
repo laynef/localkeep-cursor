@@ -13,10 +13,18 @@ Install from [Open VSX](https://open-vsx.org/extension/localkeepai/local-keep-ai
 
 ```bash
 # Download local-keep-ai-cursor-<version>.vsix from the releases page, then:
-cursor --install-extension local-keep-ai-cursor-1.0.0.vsix
+cursor --install-extension local-keep-ai-cursor-1.28.56.vsix
 ```
 
 Releases: <https://github.com/laynef/localkeep-cursor/releases/latest>
+
+## Reviewed workflows
+
+Install Local Keep AI CLI 1.28.56 or newer, open a trusted project folder, and choose **Local Keep AI: Workflow** from the Command Palette. Create a plan or reopen a saved plan. The Workflow output displays exact commands, checkpoint files, execution results and file diffs.
+
+Approval confirms the exact reviewed revision and does not execute it. Reopen Workflow to run the approved plan, refresh its review, resume incomplete steps, or undo checkpointed file changes. Save unsaved editor edits first. Resume retries the failed or interrupted command, so external effects may repeat. Undo covers only declared local files, protects later edits and cannot reverse external effects such as deployments or network requests.
+
+This is the same persisted workflow used by `lk workflow` and the app's Workspaces controls on the same device and directory. Commands use literal process arguments, without a shell or automatic approval. Run `npm test` to validate the extension and `npx vsce package --no-dependencies` to build its VSIX. Cursor distribution uses Open VSX or a directly installed VSIX.
 
 ## Requires
 

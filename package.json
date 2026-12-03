@@ -2,8 +2,8 @@
   "name": "local-keep-ai-cursor",
   "publisher": "localkeepai",
   "displayName": "Local Keep AI for Cursor",
-  "description": "Local-first AI coding assistant — 1,000+ free models. Full agentic mode via the lk CLI.",
-  "version": "1.0.2",
+  "description": "Local-first AI coding assistant \u2014 1,000+ free models. Full agentic mode via the lk CLI.",
+  "version": "1.28.56",
   "repository": {
     "type": "git",
     "url": "https://github.com/laynef/localkeep-cursor"
@@ -72,6 +72,11 @@
         "command": "lk.runInTerminal",
         "title": "Local Keep AI: Open Agent in Terminal",
         "category": "Local Keep AI"
+      },
+      {
+        "command": "lk.workflow",
+        "title": "Local Keep AI: Workflow (Plan, Approve, Run, Review, Resume, Undo)",
+        "category": "Local Keep AI"
       }
     ],
     "menus": {
@@ -133,7 +138,8 @@
   "scripts": {
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
-    "watch": "tsc -watch -p ./"
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test tests/workflow.test.cjs"
   },
   "devDependencies": {
     "@types/vscode": "^1.85.0",
@@ -141,5 +147,11 @@
     "typescript": "^5.3.0",
     "@vscode/vsce": "^2.22.0"
   },
-  "icon": "media/lk-logo.png"
+  "icon": "media/lk-logo.png",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Reviewed workflows require a trusted workspace."
+    }
+  }
 }
